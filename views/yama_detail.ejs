@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の詳細</title>
+</head>
+<body>
+  <h1><%= data.name %> の詳細</h1>
+
+  <table border="1">
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>山名</td><td><%= data.name %></td></tr>
+    <tr><td>標高</td><td><%= data.elevation %> m</td></tr>
+    <tr><td>所在地</td><td><%= data.location %></td></tr>
+    <tr><td>難易度</td><td><%= data.difficulty %></td></tr>
+    <tr><td>推定登山完了時間</td><td><%= data.estimated_time %></td></tr>
+  </table>
+
+  <p>
+    <a href="/yama/edit/<%= id %>">編集</a> |
+    <a href="/yama/delete_confirm/<%= id %>">削除</a> |
+    <a href="/yama/create">追加</a>
+  </p>
+  <p>
+    <a href="/yama">山一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>

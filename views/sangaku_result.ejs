@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>テスト結果</title>
+</head>
+<body>
+  <h1>テスト結果</h1>
+
+  <% if (isCorrect) { %>
+    <h2>正解！</h2>
+  <% } else { %>
+    <h2>不正解…</h2>
+  <% } %>
+
+  <p>あなたの解答：<%= selectedTerm.term %></p>
+  <p>正解の用語：<strong><%= correctTerm.term %></strong></p>
+  <p>意味・解説：<%= correctTerm.meaning %></p>
+  <p>現在の成績：<%= total %>問中 <%= correct %>問正解</p>
+
+  <p>
+    <a href="/sangaku/test?correct=<%= correct %>&total=<%= total %>">テストに戻る（次の問題へ）</a> |
+    <a href="/sangaku/<%= correct_index %>">この用語の詳細を見る</a> |
+    <a href="/sangaku/test">スコアをリセットしてテスト</a>
+  </p>
+  <p>
+    <a href="/sangaku">用語一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>

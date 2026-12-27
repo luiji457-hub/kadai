@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の削除確認</title>
+</head>
+<body>
+  <h1>削除確認</h1>
+  <p>以下の料理のデータを本当に削除しますか？</p>
+
+  <table border="1">
+    <tr><th>料理名</th><td><%= data.name %></td></tr>
+    <tr><th>必要な食材</th><td><%= data.ingredients %></td></tr>
+  </table>
+
+  <form action="/ryouri/delete/<%= id %>" method="POST">
+    <p>
+      <input type="submit" value="削除する">
+      <a href="/ryouri">キャンセル</a>
+    </p>
+  </form>
+  <p><a href="/">トップページに戻る</a></p>
+</body>
+</html>

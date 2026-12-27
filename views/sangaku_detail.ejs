@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.term %> の詳細</title>
+</head>
+<body>
+  <h1><%= data.term %> の詳細</h1>
+
+  <table border="1">
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>山岳用語</td><td><%= data.term %></td></tr>
+    <tr><td>意味・解説</td><td><%= data.meaning %></td></tr>
+  </table>
+
+  <p>
+    <a href="/sangaku/edit/<%= id %>">編集</a> |
+    <a href="/sangaku/delete_confirm/<%= id %>">削除</a> |
+    <a href="/sangaku/create">追加</a> |
+    <a href="/sangaku/test">テストに挑戦する</a>
+  </p>
+  <p>
+    <a href="/sangaku">用語一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>

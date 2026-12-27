@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>料理完成！</title>
+</head>
+<body>
+  <h1>おめでとうございます！</h1>
+  <p>すべての工程を正しい順番で選び、<strong><%= data.name %></strong> が完成しました！</p>
+
+  <p>
+    <a href="/ryouri/simulate/<%= id %>">もう一度作る</a> |
+    <a href="/ryouri/simulate">別の料理を選ぶ</a> |
+    <a href="/ryouri/<%= id %>">料理詳細を見る</a>
+  </p>
+  <p>
+    <a href="/ryouri">料理一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>

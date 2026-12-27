@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>料理の新規登録</title>
+</head>
+<body>
+  <h1>料理の新規登録</h1>
+  <form action="/ryouri" method="POST">
+    <div>
+      <label for="name">料理名：</label><br>
+      <input type="text" id="name" name="name" required>
+    </div>
+    <div>
+      <label for="ingredients">必要な食材：</label><br>
+      <input type="text" id="ingredients" name="ingredients" size="50" required>
+    </div>
+
+    <h2>食材準備・調理工程（カウント順・最大10工程）</h2>
+    <p>※ 工程1は必須です。使わない工程は空欄のまま登録できます。</p>
+    <div><label for="step1">工程1（必須）：</label><input type="text" id="step1" name="step1" size="50" required></div>
+    <div><label for="step2">工程2：</label><input type="text" id="step2" name="step2" size="50"></div>
+    <div><label for="step3">工程3：</label><input type="text" id="step3" name="step3" size="50"></div>
+    <div><label for="step4">工程4：</label><input type="text" id="step4" name="step4" size="50"></div>
+    <div><label for="step5">工程5：</label><input type="text" id="step5" name="step5" size="50"></div>
+    <div><label for="step6">工程6：</label><input type="text" id="step6" name="step6" size="50"></div>
+    <div><label for="step7">工程7：</label><input type="text" id="step7" name="step7" size="50"></div>
+    <div><label for="step8">工程8：</label><input type="text" id="step8" name="step8" size="50"></div>
+    <div><label for="step9">工程9：</label><input type="text" id="step9" name="step9" size="50"></div>
+    <div><label for="step10">工程10：</label><input type="text" id="step10" name="step10" size="50"></div>
+
+    <p>
+      <input type="submit" value="登録する">
+    </p>
+  </form>
+  <p>
+    <a href="/ryouri">料理一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>

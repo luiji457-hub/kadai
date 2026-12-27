@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>シミュレーションする料理を選択</title>
+</head>
+<body>
+  <h1>シミュレーションする料理を選択</h1>
+  <p>作りたい料理を選んでください。</p>
+
+  <ul>
+    <% let number = 0; %>
+    <% for (let row of data) { %>
+      <li><a href="/ryouri/simulate/<%= number %>"><%= row.name %></a></li>
+      <% number += 1; %>
+    <% } %>
+  </ul>
+
+  <p>
+    <a href="/ryouri">料理一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>

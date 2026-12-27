@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>料理一覧</title>
+</head>
+<body>
+  <h1>料理一覧</h1>
+  <p>
+    <a href="/ryouri/simulate">料理を選んでシミュレーション</a> |
+    <a href="/ryouri/create">新しい料理を追加</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+
+  <table border="1">
+    <tr>
+      <th>料理名</th>
+      <th>操作</th>
+    </tr>
+    <% let number = 0; %>
+    <% for (let row of data) { %>
+      <tr>
+        <td><a href="/ryouri/<%= number %>"><%= row.name %></a></td>
+        <td>
+          <a href="/ryouri/simulate/<%= number %>">作る</a> |
+          <a href="/ryouri/delete_confirm/<%= number %>">削除</a>
+        </td>
+      </tr>
+      <% number += 1; %>
+    <% } %>
+  </table>
+</body>
+</html>

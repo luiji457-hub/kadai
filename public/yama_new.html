@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>山の新規登録</title>
+</head>
+<body>
+  <h1>山の新規登録</h1>
+  <form action="/yama" method="POST">
+    <div>
+      <label for="name">山名：</label>
+      <input type="text" id="name" name="name" required>
+    </div>
+    <div>
+      <label for="elevation">標高（m）：</label>
+      <input type="number" id="elevation" name="elevation" required>
+    </div>
+    <div>
+      <label for="location">所在地：</label>
+      <input type="text" id="location" name="location" required>
+    </div>
+    <div>
+      <label for="difficulty">難易度：</label>
+      <input type="text" id="difficulty" name="difficulty" placeholder="例：初級 / 中級 / 上級" required>
+    </div>
+    <div>
+      <label for="estimated_time">推定登山完了時間：</label>
+      <input type="text" id="estimated_time" name="estimated_time" placeholder="例：約10時間" required>
+    </div>
+    <p>
+      <input type="submit" value="登録する">
+    </p>
+  </form>
+  <p>
+    <a href="/yama">山一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>

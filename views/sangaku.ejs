@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>山岳用語一覧</title>
+</head>
+<body>
+  <h1>山岳用語一覧</h1>
+  <p>
+    <a href="/sangaku/test">テストを始める</a> |
+    <a href="/sangaku/create">新しい用語を追加</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+
+  <table border="1">
+    <tr>
+      <th>山岳用語</th>
+      <th>操作</th>
+    </tr>
+    <% let number = 0; %>
+    <% for (let row of data) { %>
+      <tr>
+        <td><a href="/sangaku/<%= number %>"><%= row.term %></a></td>
+        <td><a href="/sangaku/delete_confirm/<%= number %>">削除</a></td>
+      </tr>
+      <% number += 1; %>
+    <% } %>
+  </table>
+</body>
+</html>

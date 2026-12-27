@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の編集</title>
+</head>
+<body>
+  <h1><%= data.name %> の編集</h1>
+  <form action="/ryouri/update/<%= id %>" method="POST">
+    <div>
+      <label for="name">料理名：</label><br>
+      <input type="text" id="name" name="name" value="<%= data.name %>" required>
+    </div>
+    <div>
+      <label for="ingredients">必要な食材：</label><br>
+      <input type="text" id="ingredients" name="ingredients" size="50" value="<%= data.ingredients %>" required>
+    </div>
+
+    <h2>食材準備・調理工程（カウント順・最大10工程）</h2>
+    <p>※ 工程1は必須です。空欄にした工程は保存時に除かれます。</p>
+    <% for (let i = 0; i < 10; i++) { %>
+      <div>
+        <label for="step<%= i + 1 %>">工程<%= i + 1 %><%= i === 0 ? "（必須）" : "" %>：</label>
+        <input type="text" id="step<%= i + 1 %>" name="step<%= i + 1 %>" size="50" value="<%= data.steps[i] ? data.steps[i] : '' %>" <%= i === 0 ? "required" : "" %>>
+      </div>
+    <% } %>
+
+    <p>
+      <input type="submit" value="更新する">
+    </p>
+  </form>
+  <p>
+    <a href="/ryouri/<%= id %>">詳細に戻る</a> |
+    <a href="/ryouri">料理一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>

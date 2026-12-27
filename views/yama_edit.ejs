@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の編集</title>
+</head>
+<body>
+  <h1><%= data.name %> の編集</h1>
+  <form action="/yama/update/<%= id %>" method="POST">
+    <div>
+      <label for="name">山名：</label>
+      <input type="text" id="name" name="name" value="<%= data.name %>" required>
+    </div>
+    <div>
+      <label for="elevation">標高（m）：</label>
+      <input type="number" id="elevation" name="elevation" value="<%= data.elevation %>" required>
+    </div>
+    <div>
+      <label for="location">所在地：</label>
+      <input type="text" id="location" name="location" value="<%= data.location %>" required>
+    </div>
+    <div>
+      <label for="difficulty">難易度：</label>
+      <input type="text" id="difficulty" name="difficulty" value="<%= data.difficulty %>" required>
+    </div>
+    <div>
+      <label for="estimated_time">推定登山完了時間：</label>
+      <input type="text" id="estimated_time" name="estimated_time" value="<%= data.estimated_time %>" required>
+    </div>
+    <p>
+      <input type="submit" value="更新する">
+    </p>
+  </form>
+  <p>
+    <a href="/yama/<%= id %>">詳細に戻る</a> |
+    <a href="/yama">山一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の詳細</title>
+</head>
+<body>
+  <h1><%= data.name %> の詳細</h1>
+
+  <table border="1">
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>料理名</td><td><%= data.name %></td></tr>
+    <tr><td>必要な食材</td><td><%= data.ingredients %></td></tr>
+    <tr>
+      <td>食材準備・調理工程</td>
+      <td>
+        <ol>
+          <% for (let s of data.steps) { %>
+            <li><%= s %></li>
+          <% } %>
+        </ol>
+      </td>
+    </tr>
+  </table>
+
+  <p>
+    <a href="/ryouri/simulate/<%= id %>">この料理をシミュレート</a> |
+    <a href="/ryouri/edit/<%= id %>">編集</a> |
+    <a href="/ryouri/delete_confirm/<%= id %>">削除</a> |
+    <a href="/ryouri/create">追加</a>
+  </p>
+  <p>
+    <a href="/ryouri">料理一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>

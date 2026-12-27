@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>山一覧</title>
+</head>
+<body>
+  <h1>山一覧</h1>
+  <p>
+    <a href="/yama/create">新しい山を追加</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+
+  <table border="1">
+    <tr>
+      <th>山名</th>
+      <th>操作</th>
+    </tr>
+    <% let number = 0; %>
+    <% for (let row of data) { %>
+      <tr>
+        <td><a href="/yama/<%= number %>"><%= row.name %></a></td>
+        <td><a href="/yama/delete_confirm/<%= number %>">削除</a></td>
+      </tr>
+      <% number += 1; %>
+    <% } %>
+  </table>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> の削除確認</title>
+</head>
+<body>
+  <h1>削除確認</h1>
+  <p>以下の山のデータを本当に削除しますか？</p>
+
+  <table border="1">
+    <tr><th>山名</th><td><%= data.name %></td></tr>
+    <tr><th>標高</th><td><%= data.elevation %> m</td></tr>
+    <tr><th>所在地</th><td><%= data.location %></td></tr>
+  </table>
+
+  <form action="/yama/delete/<%= id %>" method="POST">
+    <p>
+      <input type="submit" value="削除する">
+      <a href="/yama">キャンセル</a>
+    </p>
+  </form>
+  <p><a href="/">トップページに戻る</a></p>
+</body>
+</html>

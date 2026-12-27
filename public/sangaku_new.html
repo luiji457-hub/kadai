@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>山岳用語の新規登録</title>
+</head>
+<body>
+  <h1>山岳用語の新規登録</h1>
+  <form action="/sangaku" method="POST">
+    <div>
+      <label for="term">山岳用語：</label><br>
+      <input type="text" id="term" name="term" required>
+    </div>
+    <div>
+      <label for="meaning">意味・解説：</label><br>
+      <textarea id="meaning" name="meaning" rows="4" cols="50" required></textarea>
+    </div>
+    <p>
+      <input type="submit" value="登録する">
+    </p>
+  </form>
+  <p>
+    <a href="/sangaku">用語一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>

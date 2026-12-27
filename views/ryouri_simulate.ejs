@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> のシミュレーション</title>
+</head>
+<body>
+  <h1><%= data.name %> のシミュレーション</h1>
+  <p>必要な食材：<%= data.ingredients %></p>
+  <p>進捗：<strong>全<%= data.steps.length %>工程中 <%= currentStep + 1 %>工程目</strong></p>
+
+  <p><%= currentStep + 1 %>番目に行う適切な準備・調理工程を選んでください。</p>
+
+  <form action="/ryouri/simulate/<%= id %>" method="POST">
+    <% for (let i = 0; i < choices.length; i++) { %>
+      <div>
+        <input type="radio" id="choice<%= i %>" name="selected_step" value="<%= choices[i] %>" required>
+        <label for="choice<%= i %>"><%= choices[i] %></label>
+      </div>
+    <% } %>
+
+    <input type="hidden" name="step" value="<%= currentStep %>">
+
+    <p>
+      <input type="submit" value="この工程を実行する">
+    </p>
+  </form>
+
+  <p>
+    <% if (currentStep === 0) { %>
+      <a href="/ryouri/simulate">前のページに戻る</a>
+    <% } else { %>
+      <a href="/ryouri/simulate/<%= id %>?step=<%= currentStep - 1 %>">前のページに戻る</a>
+    <% } %>
+    |
+    <a href="/ryouri">料理一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>

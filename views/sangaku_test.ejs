@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>山岳用語テスト</title>
+</head>
+<body>
+  <h1>山岳用語テスト</h1>
+  <p>現在の成績：<%= total %>問中 <%= correct %>問正解</p>
+
+  <h2>問題</h2>
+  <p>次の意味・解説に当てはまる山岳用語を選んでください。</p>
+  <p><strong><%= question %></strong></p>
+
+  <form action="/sangaku/test/result" method="POST">
+    <% for (let i = 0; i < choices.length; i++) { %>
+      <div>
+        <input type="radio" id="choice<%= i %>" name="answer" value="<%= choices[i].index %>" required>
+        <label for="choice<%= i %>"><%= choices[i].term %></label>
+      </div>
+    <% } %>
+
+    <input type="hidden" name="correct_index" value="<%= correct_index %>">
+    <input type="hidden" name="correct" value="<%= correct %>">
+    <input type="hidden" name="total" value="<%= total %>">
+
+    <p>
+      <input type="submit" value="解答する">
+    </p>
+  </form>
+
+  <p>
+    <a href="/sangaku">用語一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>工程が違います</title>
+</head>
+<body>
+  <h1>間違えました…</h1>
+  <p><strong><%= data.name %></strong> の <%= step + 1 %>工程目として選んだ「<%= selected_step %>」は順番が違います。</p>
+
+  <p>
+    <a href="/ryouri/simulate/<%= id %>?step=<%= step %>">前の工程へ戻ってやり直す</a> |
+    <a href="/ryouri/simulate/<%= id %>">最初からやり直す</a>
+  </p>
+  <p>
+    <a href="/ryouri">料理一覧に戻る</a> |
+    <a href="/">トップページに戻る</a>
+  </p>
+</body>
+</html>
